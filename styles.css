@@ -1,0 +1,1693 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ADD THIS AT THE END OF THE FILE */
+
+/* =================================== */
+/* Mouse Image Trail Styles */
+/* =================================== */
+.mouse-trail-image {
+    position: fixed; /* Use fixed positioning to follow cursor anywhere */
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none; /* Critical: allows clicking through the images */
+    
+    width: 150px; /* Adjust size as needed */
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    
+    border-radius: 12px;
+    border: 2px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    /* Animation transition */
+    transition: opacity 0.5s ease-out, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* =================================== */
+/* Velocity Scroll Text Styles */
+/* =================================== */
+.velocity-section {
+    height: 30vh; /* This tall container is necessary to create the scroll effect */
+    background-color: var(--primary-black); /* Match the main site background */
+    color: var(--primary-white); /* Change text to white to be visible */
+}
+
+.velocity-sticky-container {
+    position: sticky;
+    top: 0;
+    height: 30vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden; /* Crucial: hides the text as it moves off-screen */
+}
+
+.velocity-text {
+    /* Font styles */
+    font-size: clamp(2.5rem, 6vw, 5rem); /* Responsive font size */
+    font-weight: 900; /* Extra bold */
+    text-transform: uppercase;
+    line-height: 0.85;
+
+    /* Layout */
+    white-space: nowrap; /* Prevents the text from wrapping */
+    will-change: transform; /* Performance optimization for animations */
+}
+
+/* ADD THIS AT THE END OF THE FILE */
+
+/* =================================== */
+/* Velocity Scroll Text Styles 2 (NEW) */
+/* =================================== */
+#velocity-section-2 {
+    height: 30vh; /* A shorter scroll area for a more compact effect */
+    background-color: var(--primary-black);
+    color: var(--primary-white);
+}
+
+#velocity-section-2 .velocity-sticky-container {
+    position: sticky;
+    top: 0; /* Adjust this if you want it to stick at a different point */
+    height: 30vh; /* As requested, the visible sticky area is 30vh tall */
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+/* ADD THIS AT THE END OF THE FILE */
+
+/* =================================== */
+/* Animated Flip Title Styles (NEW) */
+/* =================================== */
+.animated-title {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    line-height: 0.85; /* Crucial for the flip effect */
+}
+
+/* Container for the letters */
+.animated-title > div {
+    white-space: nowrap; /* Prevent titles like "About Me" from wrapping */
+    
+}
+
+/* Each individual letter */
+.animated-title span {
+    display: inline-block;
+    transition: transform 0.25s ease-in-out;
+}
+
+/* The second set of letters, positioned below the first set */
+.animated-title .bottom-text {
+    position: absolute;
+    inset: 0;
+}
+
+/* Initially, move the bottom letters down out of view */
+.animated-title .bottom-text span {
+    transform: translateY(100%);
+}
+
+/* On hover, move the top letters up and out of view */
+.animated-title:hover .top-text span {
+    transform: translateY(-100%);
+}
+
+/* On hover, move the bottom letters up into view */
+.animated-title:hover .bottom-text span {
+    transform: translateY(0%);
+}
+
+
+.logo.animated-title {
+    /* These properties ensure the logo stays vertically centered in the navbar */
+    display: flex;
+    align-items: center;
+    /* Adjust padding if needed, but flex alignment is usually enough */
+}
+
+/* Ensure the individual letters inside the animated logo keep the correct style */
+.logo.animated-title span {
+    font-size: 1.5rem; /* Original logo font size */
+    font-weight: bold; /* Original logo font weight */
+}
+:root {
+    --primary-black: #000000;
+    --secondary-black: #1a1a1a;
+    --primary-white: #ffffff;
+    --secondary-white: #f5f5f5;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Aurora Colors */
+    --aurora-color-1: #13FFAA;
+    --aurora-color-2: #1E67C6;
+    --aurora-color-3: #CE84CF;
+    --aurora-color-4: #DD335C;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--primary-black);
+    color: var(--primary-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Prevent scrolling when mobile menu is open */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Glass Card Effect */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* =================================== */
+/* Navigation */
+/* =================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0); /* Transparent initially */
+    z-index: 1000;
+    transition: background 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 253, 253, 0);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-white);
+    text-decoration: none;
+    z-index: 1002; /* Ensure logo is above mobile menu background */
+}
+
+/* Desktop Navigation - Slide Tabs */
+.nav-links {
+    display: flex;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px; /* Pill shape */
+    padding: 0.5rem;
+    position: relative;
+}
+
+.nav-links li {
+    position: relative;
+    z-index: 2; /* Links must be above the indicator */
+}
+
+.nav-links a {
+    color: var(--secondary-white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    transition: color 0.4s ease-in-out;
+    white-space: nowrap;
+    display: block;
+}
+
+.nav-links a:hover {
+    color: var(--primary-white);
+}
+
+/* The sliding indicator */
+.nav-indicator {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem; /* Initial position set by JS */
+    height: calc(100% - 1rem);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    z-index: 1; /* Indicator is behind the links */
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-white);
+    display: block;
+    margin: 2px 0;
+    transition: transform 0.4s ease-in-out, opacity 0.3s ease-in-out;
+    transform-origin: center;
+}
+
+/* =================================== */
+/* New Aurora Header Section */
+/* =================================== */
+
+@keyframes aurora-animation {
+    0% { --aurora-color: var(--aurora-color-1); }
+    25% { --aurora-color: var(--aurora-color-2); }
+    50% { --aurora-color: var(--aurora-color-3); }
+    75% { --aurora-color: var(--aurora-color-4); }
+    100% { --aurora-color: var(--aurora-color-1); }
+}
+
+.aurora-header {
+    --aurora-color: var(--aurora-color-1);
+    position: relative;
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #020617;
+    background-image: radial-gradient(125% 125% at 50% 0%, #020617 50%, var(--aurora-color));
+    animation: aurora-animation 10s ease-in-out infinite alternate;
+    padding: 0 1rem;
+}
+
+.aurora-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #e5e7eb; /* text-gray-200 */
+}
+
+.beta-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    background-color: rgba(75, 85, 99, 0.5); /* bg-gray-600/50 */
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px; /* rounded-full */
+    font-size: 0.875rem; /* text-sm */
+}
+
+.aurora-title {
+    max-width: 48rem; /* max-w-3xl */
+    background: linear-gradient(to bottom right, #ffffff, #a0aec0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.25rem; /* text-3xl */
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.aurora-subtitle {
+    max-width: 36rem; /* max-w-xl */
+    margin: 1.5rem 0;
+    line-height: 1.6;
+    font-size: 1rem; /* text-base */
+}
+
+.aurora-button {
+    position: relative;
+    display: flex;
+    width: -moz-fit-content;
+    width: fit-content;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background-color: rgba(31, 41, 55, 0.1); /* bg-gray-950/10 */
+    color: #f9fafb; /* text-gray-50 */
+    text-decoration: none;
+    transition: background-color 0.2s;
+    border: 1px solid var(--aurora-color);
+    box-shadow: 0px 4px 24px var(--aurora-color);
+    animation: aurora-animation 10s ease-in-out infinite alternate;
+}
+
+.aurora-button:hover {
+    background-color: rgba(31, 41, 55, 0.5); /* hover:bg-gray-950/50 */
+    transform: scale(1.015);
+}
+
+.aurora-button:active {
+    transform: scale(0.985);
+}
+
+.aurora-button i {
+    transition: transform 0.3s ease;
+}
+
+.aurora-button:hover i {
+    transform: rotate(-45deg);
+}
+
+/* Pure CSS Starfield Background */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+}
+
+@keyframes move-stars {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-2000px); }
+}
+
+.stars-container #stars, .stars-container #stars2, .stars-container #stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#stars {
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><circle fill="white" cx="200" cy="300" r="1.5"/><circle fill="white" cx="500" cy="600" r="1"/><circle fill="white" cx="900" cy="200" r="1.2"/><circle fill="white" cx="1200" cy="800" r="1"/><circle fill="white" cx="1500" cy="400" r="1.5"/><circle fill="white" cx="1800" cy="900" r="1.1"/></svg>') repeat;
+    background-size: 2000px 2000px;
+    animation: move-stars 200s linear infinite;
+}
+
+#stars2 {
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><circle fill="white" cx="300" cy="400" r="1"/><circle fill="white" cx="600" cy="700" r="0.8"/><circle fill="white" cx="1000" cy="300" r="1.1"/><circle fill="white" cx="1300" cy="900" r="0.7"/><circle fill="white" cx="1600" cy="500" r="1"/><circle fill="white" cx="1900" cy="1000" r="0.9"/></svg>') repeat;
+    background-size: 2000px 2000px;
+    animation: move-stars 150s linear infinite;
+}
+
+#stars3 {
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><circle fill="white" cx="100" cy="200" r="0.8"/><circle fill="white" cx="400" cy="500" r="0.6"/><circle fill="white" cx="800" cy="100" r="0.9"/><circle fill="white" cx="1100" cy="700" r="0.5"/><circle fill="white" cx="1400" cy="300" r="0.8"/><circle fill="white" cx="1700" cy="800" r="0.7"/></svg>') repeat;
+    background-size: 2000px 2000px;
+    animation: move-stars 100s linear infinite;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Section Title */
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--primary-white);
+}
+
+/* Social Section */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.social-card {
+    text-decoration: none;
+    color: var(--primary-white);
+    text-align: center;
+    padding: 2rem;
+    border-radius: 16px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: block;
+}
+
+.social-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.social-card:hover::before {
+    opacity: 1;
+}
+
+.social-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.social-card:hover .social-icon {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.social-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.social-card p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.social-link {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Gallery Section */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+    padding: 2rem;
+    text-align: center;
+}
+
+.gallery-overlay h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--primary-white);
+}
+
+.gallery-overlay p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* About Section Styles */
+.about-content {
+    display: flex;
+    gap: 4rem;
+    padding: 3rem;
+    /*align-items: center;*/
+    margin-bottom: 50px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+}
+
+.profile-image:hover {
+    transform: scale(1.02);
+}
+
+.skills {
+    margin-top: 2rem;
+}
+
+.skills h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.skill-tag:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Contact Section Styles */
+.contact {
+    padding: 5rem 0;
+}
+
+.contact-form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: var(--secondary-black);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--secondary-white);
+    opacity: 0.8;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background-color: var(--primary-black);
+    border: 1px solid var(--glass-border);
+    color: var(--primary-white);
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-white);
+    background: #0a0a0a;
+}
+
+.form-group textarea {
+    min-height: 120px;
+}
+
+.submit-btn {
+    padding: 1rem 2rem;
+    background: var(--primary-white);
+    color: var(--primary-black);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background: var(--secondary-white);
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    background: var(--secondary-black);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.footer-social a {
+    color: var(--primary-white);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    cursor: pointer;
+}
+
+.lightbox img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 16px;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 100px;
+    right: -400px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+    z-index: 1500;
+    max-width: calc(100vw - 40px);
+}
+
+.notification.show {
+    right: 20px;
+}
+
+/* =================================== */
+/* Parallax Showcase Section (NEW) */
+/* =================================== */
+.parallax-showcase {
+    position: relative;
+    background-color: var(--primary-black);
+    padding-top: 5rem; /* Space for the title */
+}
+
+.parallax-container {
+    position: relative;
+    width: 100%;
+    height: 250vh; /* This determines the scroll length for the animation */
+}
+
+.parallax-sticky-element {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    background-image: url('https://picsum.photos/seed/main/1920/1080');
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Initial state set by JS */
+}
+
+.parallax-image-wrapper {
+    position: absolute;
+    top: 15vh; /* Start a bit down the viewport */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.parallax-image {
+    position: absolute;
+    will-change: transform;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--glass-shadow);
+}
+
+.parallax-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20vh;
+    background: linear-gradient(to top, var(--primary-black), transparent);
+    pointer-events: none;
+}
+
+
+/* =================================== */
+/* Responsive Design */
+/* =================================== */
+
+@media (max-width: 768px) {
+    /* Mobile Navigation & Hamburger Menu */
+    .navbar {
+        background: var(--primary-black);
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hide the desktop slide-tab menu indicator */
+    .nav-indicator {
+        display: none;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--primary-black);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        z-index: 1000;
+        /* Reset desktop styles */
+        border: none;
+        padding: 0;
+        border-radius: 0;
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Staggered animation for links appearing */
+    .nav-links.active li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .nav-links.active li:nth-child(2) { transition-delay: 0.1s; }
+    .nav-links.active li:nth-child(3) { transition-delay: 0.2s; }
+    .nav-links.active li:nth-child(4) { transition-delay: 0.3s; }
+    .nav-links.active li:nth-child(5) { transition-delay: 0.4s; }
+    .nav-links.active li:nth-child(6) { transition-delay: 0.5s; }
+
+    .nav-links a {
+        font-size: 1.5rem;
+        padding: 0.5rem 1rem;
+        /* Hover animation for mobile menu items */
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+        transform: scale(1.1);
+        color: var(--aurora-color-1);
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* General Layout Adjustments */
+    .about-content {
+        flex-direction: column-reverse;
+        padding: 2rem;
+        gap: 2rem;
+        margin-bottom: 50px;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .profile-image {
+        max-width: 300px;
+    }
+
+    .skill-tags {
+        justify-content: center;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .contact-form-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 640px) { /* sm breakpoint */
+    .aurora-title {
+        font-size: 3rem; /* sm:text-5xl */
+    }
+    .aurora-subtitle {
+        font-size: 1.125rem; /* md:text-lg */
+    }
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+    .aurora-title {
+        font-size: 4.5rem; /* md:text-7xl */
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .social-card {
+        padding: 1.5rem;
+    }
+
+    .contact-form-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .submit-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+/* AI Chatbot CSS Codes */
+
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Enhanced Moodle-specific CSS Variables */
+        :root {
+            --moodle-primary: #FF6B35;
+            --moodle-primary-hover: #E55A2E;
+            --moodle-primary-light: rgba(255, 107, 53, 0.1);
+            --moodle-secondary: #2E3440;
+            --moodle-accent: #5E72E4;
+            --moodle-success: #2ECC71;
+            --moodle-warning: #F39C12;
+            --moodle-danger: #E74C3C;
+            --moodle-background: #F8F9FA;
+            --moodle-surface: #FFFFFF;
+            --moodle-text: #2E3440;
+            --moodle-text-light: #6C757D;
+            --moodle-text-lighter: #ADB5BD;
+            --moodle-border: #DEE2E6;
+            --moodle-border-light: rgba(222, 226, 230, 0.5);
+            
+            /* Enhanced shadows for better depth */
+            --shadow-xs: 0 1px 2px rgba(46, 52, 64, 0.05);
+            --shadow-sm: 0 2px 4px rgba(46, 52, 64, 0.08);
+            --shadow-md: 0 4px 8px rgba(46, 52, 64, 0.12);
+            --shadow-lg: 0 8px 25px rgba(46, 52, 64, 0.15);
+            --shadow-xl: 0 20px 40px rgba(46, 52, 64, 0.2);
+            --shadow-2xl: 0 25px 50px rgba(46, 52, 64, 0.25);
+            
+            /* Responsive variables */
+            --border-radius-sm: 8px;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            
+            /* Dynamic sizing variables */
+            --toggle-size: 64px;
+            --toggle-size-mobile: 56px;
+            --toggle-size-small: 50px;
+            --chat-width: 420px;
+            --chat-height: 600px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+        }
+
+        /* Base responsive font sizing */
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+        }
+
+        @media (min-width: 1200px) {
+            html { font-size: 18px; }
+        }
+
+        /* Moodle Integration Styles */
+        body.moodle-chatbot-active {
+            padding-right: 0 !important;
+        }
+
+        /* Super Responsive Toggle Button */
+        .moodle-chatbot-toggle {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            width: var(--toggle-size);
+            height: var(--toggle-size);
+            background: linear-gradient(135deg, var(--moodle-primary) 0%, var(--moodle-primary-hover) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            z-index: 999999;
+            transition: var(--transition);
+            user-select: none;
+            border: 3px solid var(--moodle-surface);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            will-change: transform;
+        }
+
+        .moodle-chatbot-toggle:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: var(--shadow-2xl), 0 0 30px var(--moodle-primary-light);
+        }
+
+        .moodle-chatbot-toggle:active {
+            transform: translateY(-2px) scale(1.05);
+            transition: var(--transition-fast);
+        }
+
+        .moodle-chatbot-toggle.active {
+            background: linear-gradient(135deg, var(--moodle-secondary) 0%, #1E2328 100%);
+            transform: rotate(135deg);
+            box-shadow: var(--shadow-xl), 0 0 25px rgba(46, 52, 64, 0.3);
+        }
+
+        .moodle-chatbot-toggle.active:hover {
+            transform: rotate(135deg) translateY(-4px) scale(1.1);
+            box-shadow: var(--shadow-2xl), 0 0 30px rgba(46, 52, 64, 0.4);
+        }
+
+        /* Enhanced Icon Styles */
+        .toggle-icon {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            transition: var(--transition);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            will-change: transform, opacity;
+        }
+
+        .toggle-icon.close {
+            opacity: 0;
+            transform: rotate(-135deg) scale(0.3);
+            position: absolute;
+        }
+
+        .moodle-chatbot-toggle.active .toggle-icon.chat {
+            opacity: 0;
+            transform: rotate(135deg) scale(0.3);
+        }
+
+        .moodle-chatbot-toggle.active .toggle-icon.close {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        /* Super Responsive Chat Window */
+        .moodle-chatbot-window {
+            position: fixed;
+            bottom: calc(var(--toggle-size) + var(--spacing-lg) + var(--spacing-sm));
+            right: var(--spacing-lg);
+            width: var(--chat-width);
+            height: var(--chat-height);
+            max-width: calc(100vw - (var(--spacing-lg) * 2));
+            max-height: calc(100vh - 140px);
+            background: var(--moodle-surface);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-2xl);
+            z-index: 999998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px) translateX(15px) scale(0.9);
+            transition: var(--transition);
+            overflow: hidden;
+            border: 1px solid var(--moodle-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            will-change: transform, opacity;
+        }
+
+        .moodle-chatbot-window.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+
+        /* Enhanced iframe */
+        .moodle-chatbot-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: var(--moodle-background);
+            border-radius: var(--border-radius-lg);
+        }
+
+        /* Professional Loading Animation */
+        .moodle-loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--moodle-background) 0%, #F0F2F5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            opacity: 1;
+            transition: var(--transition-slow);
+            z-index: 10;
+            border-radius: var(--border-radius-lg);
+        }
+
+        .moodle-loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .moodle-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--moodle-border);
+            border-top: 4px solid var(--moodle-primary);
+            border-radius: 50%;
+            animation: moodleSpin 1s ease-in-out infinite;
+        }
+
+        @keyframes moodleSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .moodle-loading-text {
+            color: var(--moodle-text);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            max-width: 280px;
+            line-height: 1.4;
+        }
+
+        .moodle-loading-subtitle {
+            color: var(--moodle-text-light);
+            font-size: 0.875rem;
+            font-weight: 400;
+            text-align: center;
+            opacity: 0.8;
+            max-width: 320px;
+            line-height: 1.3;
+        }
+
+        /* Accessibility improvements */
+        .moodle-chatbot-toggle:focus-visible {
+            outline: 3px solid var(--moodle-accent);
+            outline-offset: 4px;
+        }
+
+        /* SUPER RESPONSIVE BREAKPOINTS */
+
+        /* Large Desktop (1400px+) */
+        @media (min-width: 1400px) {
+            :root {
+                --toggle-size: 72px;
+                --chat-width: 480px;
+                --chat-height: 700px;
+                --spacing-lg: 32px;
+            }
+            
+            .toggle-icon {
+                width: 34px;
+                height: 34px;
+            }
+        }
+
+        /* Desktop (1200px - 1399px) */
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            :root {
+                --toggle-size: 68px;
+                --chat-width: 450px;
+                --chat-height: 650px;
+            }
+            
+            .toggle-icon {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        /* Laptop (992px - 1199px) */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            :root {
+                --toggle-size: 64px;
+                --chat-width: 420px;
+                --chat-height: 600px;
+                --spacing-lg: 20px;
+            }
+        }
+
+        /* Tablet Landscape (768px - 991px) */
+        @media (min-width: 768px) and (max-width: 991px) {
+            :root {
+                --toggle-size: 60px;
+                --chat-width: 380px;
+                --chat-height: 550px;
+                --spacing-lg: 18px;
+                --border-radius-lg: 14px;
+            }
+
+            .moodle-chatbot-window {
+                max-height: calc(100vh - 120px);
+            }
+
+            .toggle-icon {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        /* Tablet Portrait (576px - 767px) */
+        @media (min-width: 576px) and (max-width: 767px) {
+            :root {
+                --toggle-size: var(--toggle-size-mobile);
+                --spacing-lg: 16px;
+                --border-radius-lg: 12px;
+            }
+
+            .moodle-chatbot-window {
+                width: calc(100vw - 32px);
+                height: calc(100vh - 140px);
+                right: 16px;
+                bottom: calc(var(--toggle-size-mobile) + 32px);
+                border-radius: var(--border-radius);
+            }
+
+            .toggle-icon {
+                width: 26px;
+                height: 26px;
+            }
+
+            .moodle-loading-text {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Mobile Large (414px - 575px) */
+        @media (min-width: 414px) and (max-width: 575px) {
+            :root {
+                --toggle-size: var(--toggle-size-mobile);
+                --spacing-lg: 14px;
+            }
+
+            .moodle-chatbot-window {
+                width: calc(100vw - 24px);
+                height: calc(100vh - 180px);
+                right: 12px;
+                bottom: calc(var(--toggle-size-mobile) + 24px);
+                border-radius: var(--border-radius);
+                max-height: calc(100vh - 160px);
+                min-height: 350px;
+            }
+
+            .toggle-icon {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        /* Mobile Medium (375px - 413px) - iPhone 15 Pro and similar */
+        @media (min-width: 375px) and (max-width: 413px) {
+            :root {
+                --toggle-size: var(--toggle-size-small);
+                --spacing-lg: 12px;
+            }
+
+            .moodle-chatbot-toggle {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .moodle-chatbot-window {
+                width: calc(100vw - 20px);
+                height: calc(100vh - 170px);
+                right: 10px;
+                bottom: calc(var(--toggle-size-small) + 24px);
+                border-radius: 10px;
+                max-height: calc(100vh - 150px);
+                min-height: 320px;
+            }
+
+            .toggle-icon {
+                width: 22px;
+                height: 22px;
+            }
+
+            .moodle-loading-text {
+                font-size: 0.9rem;
+            }
+
+            .moodle-loading-subtitle {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Mobile Small (320px - 374px) */
+        @media (max-width: 374px) {
+            :root {
+                --toggle-size: var(--toggle-size-small);
+                --spacing-lg: 10px;
+            }
+
+            .moodle-chatbot-toggle {
+                bottom: 14px;
+                right: 14px;
+                width: 48px;
+                height: 48px;
+            }
+
+            .moodle-chatbot-window {
+                width: calc(100vw - 16px);
+                height: calc(100vh - 160px);
+                right: 8px;
+                bottom: 70px;
+                border-radius: 8px;
+                max-height: calc(100vh - 140px);
+                min-height: 300px;
+            }
+
+            .toggle-icon {
+                width: 20px;
+                height: 20px;
+            }
+
+            .moodle-loading-text {
+                font-size: 0.85rem;
+                max-width: 240px;
+            }
+
+            .moodle-loading-subtitle {
+                font-size: 0.75rem;
+                max-width: 260px;
+            }
+
+            .moodle-spinner {
+                width: 36px;
+                height: 36px;
+                border-width: 3px;
+            }
+        }
+
+        /* Ultra Small Mobile (below 320px) */
+        @media (max-width: 319px) {
+            .moodle-chatbot-toggle {
+                width: 44px;
+                height: 44px;
+                bottom: 12px;
+                right: 12px;
+            }
+
+            .moodle-chatbot-window {
+                width: calc(100vw - 12px);
+                height: calc(100vh - 90px);
+                right: 6px;
+                bottom: 64px;
+            }
+
+            .toggle-icon {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Landscape orientation adjustments */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .moodle-chatbot-window {
+                height: calc(100vh - 120px);
+                bottom: calc(var(--toggle-size) + 16px);
+                max-height: calc(100vh - 100px);
+                min-height: 280px;
+            }
+
+            .moodle-chatbot-toggle {
+                bottom: 12px;
+            }
+        }
+
+        /* Specific fixes for iPhone and similar devices */
+        @media (max-width: 430px) and (max-height: 932px) {
+            /* iPhone 15 Pro Max and similar tall phones */
+            .moodle-chatbot-window {
+                height: calc(100vh - 200px);
+                max-height: calc(100vh - 180px);
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 393px) and (max-height: 852px) {
+            /* iPhone 15 Pro and similar */
+            .moodle-chatbot-window {
+                height: calc(100vh - 190px);
+                max-height: calc(100vh - 170px);
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 390px) and (max-height: 844px) {
+            /* iPhone 14 Pro and similar */
+            .moodle-chatbot-window {
+                height: calc(100vh - 180px);
+                max-height: calc(100vh - 160px);
+                min-height: 300px;
+            }
+        }
+
+        /* Additional safety for very short screens */
+        @media (max-height: 600px) {
+            .moodle-chatbot-window {
+                height: calc(100vh - 140px);
+                max-height: calc(100vh - 120px);
+                min-height: 250px;
+            }
+        }
+
+        /* Extra short screens like iPhone SE in landscape */
+        @media (max-height: 450px) {
+            .moodle-chatbot-window {
+                height: calc(100vh - 100px);
+                max-height: calc(100vh - 80px);
+                min-height: 200px;
+            }
+        }
+
+        /* Moodle Theme Integration */
+        .theme-boost .moodle-chatbot-toggle,
+        .theme-classic .moodle-chatbot-toggle {
+            bottom: calc(var(--spacing-lg) + 4px);
+            right: calc(var(--spacing-lg) + 4px);
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .moodle-chatbot-toggle {
+                border: 4px solid #000;
+                background: var(--moodle-primary);
+            }
+            
+            .moodle-chatbot-window {
+                border: 3px solid #000;
+            }
+
+            .toggle-icon {
+                filter: none;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --moodle-background: #1a1d23;
+                --moodle-surface: #242832;
+                --moodle-text: #e4e6ea;
+                --moodle-text-light: #b0b3b8;
+                --moodle-border: #3e4042;
+            }
+
+            .moodle-loading-overlay {
+                background: linear-gradient(135deg, #1a1d23 0%, #242832 100%);
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .moodle-chatbot-toggle:hover {
+                transform: none;
+            }
+
+            .moodle-chatbot-window {
+                transform: none;
+            }
+
+            .moodle-chatbot-window.open {
+                transform: none;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .moodle-chatbot-toggle {
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+            }
+
+            .moodle-chatbot-toggle:hover {
+                transform: none;
+                box-shadow: var(--shadow-xl);
+            }
+
+            .moodle-chatbot-toggle:active {
+                transform: scale(0.95);
+                transition: transform 0.1s ease;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .moodle-chatbot-toggle,
+            .moodle-chatbot-window {
+                display: none !important;
+            }
+        }
+
+        /* Safe area adjustments for devices with notches */
+        @supports (padding: max(0px)) {
+            .moodle-chatbot-toggle {
+                bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+                right: max(var(--spacing-lg), env(safe-area-inset-right));
+            }
+
+            .moodle-chatbot-window {
+                right: max(var(--spacing-lg), env(safe-area-inset-right));
+                bottom: calc(max(var(--spacing-lg), env(safe-area-inset-bottom)) + var(--toggle-size) + var(--spacing-sm));
+                /* Enhanced safe area calculations for better mobile experience */
+                height: calc(100vh - max(180px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 120px));
+                max-height: calc(100vh - max(160px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 100px));
+            }
+        }
+
+        /* iOS Safari specific adjustments */
+        @supports (-webkit-touch-callout: none) {
+            @media (max-width: 430px) {
+                .moodle-chatbot-window {
+                    /* Account for Safari's dynamic viewport */
+                    height: calc(100vh - 220px);
+                    max-height: calc(100vh - 200px);
+                }
+            }
+
+            @media (max-width: 393px) {
+                .moodle-chatbot-window {
+                    height: calc(100vh - 210px);
+                    max-height: calc(100vh - 190px);
+                }
+            }
+
+            @media (max-width: 375px) {
+                .moodle-chatbot-window {
+                    height: calc(100vh - 200px);
+                    max-height: calc(100vh - 180px);
+                }
+            }
+        }
